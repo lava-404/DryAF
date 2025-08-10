@@ -1,0 +1,78 @@
+import { useEffect, useState } from "react"
+import styles from "../css-modules/Questions/HydrationPlan.module.css"
+const HydrationPlan = () => {
+  const [plan, setPlan] = useState(null)
+  const token = localStorage.getItem("token")
+
+  const handleClick = async () => {
+    
+    const response = await fetch("http://localhost:5667/send-reminder", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+         "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({ amount: plan.reminders[0].amountML })
+
+    })
+
+    const data = await response.json();
+    console.log(data); 
+
+  }
+
+  useEffect(()=>{
+   const fetchData = async () => {
+    try{
+      const response = await fetch('http://localhost:5667/plan',{
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        }
+      })
+
+      const data = await response.json();
+      console.log("Fetched plan data:", data); // 🔍 Log the response
+      // Check if hydrationPlan exists, else assume whole object is the plan
+      const newPlan = data.hydrationPlan ? data.hydrationPlan : data;
+      setPlan(newPlan);
+     }
+    catch(err){
+      console.log("Error during fetching: ")
+      console.log(err)
+    }
+   }
+   fetchData();
+  },[])
+
+  if (!plan) {
+    return <p>Loading your hydration plan...💧</p>;
+  }
+
+  
+  return(
+    <>
+      <div className={styles.main}>
+        <div className={styles.resultBox}>
+               <div className={styles.mainDiv}>
+                <h2 className={styles.heading}>💧 Your Daily Hydration Plan</h2>
+                  <p><strong>Water Requirement:</strong> {plan.waterRequirementLitres} L</p>
+                  <h3>Reminders:</h3>
+                  <div className={styles.reminders}>
+                    {plan.reminders.map((r, i) => (
+                      <div key={i}>
+                        {r.label}: {r.time} — {r.amountML}ml
+                      </div>
+                    ))}
+                  </div>
+                  <p className={styles.tip}><em>{plan.tip}</em></p>
+                  <button onClick = {handleClick}>Send Mail!</button>
+                </div>
+              </div>
+        </div>
+    </>
+  )
+}
+
+export default HydrationPlan
