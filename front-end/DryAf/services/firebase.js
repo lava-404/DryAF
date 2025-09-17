@@ -3,14 +3,15 @@ import { initializeApp } from "firebase/app";
 import {getAuth, GoogleAuthProvider } from "firebase/auth"
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBgaQYS958jU11GUUhgsp2d8P7Zz37cfmE",
-  authDomain: "dryaf-e1556.firebaseapp.com",
-  projectId: "dryaf-e1556",
-  storageBucket: "dryaf-e1556.firebasestorage.app",
-  messagingSenderId: "91377549672",
-  appId: "1:91377549672:web:ef31015f4dd9b7d2e496dd",
-  measurementId: "G-00DER2Q7E8"
+  apiKey: "AIzaSyCkNON4AM4QRMVwBM-O5Xq6BaMfhrr21lY",
+  authDomain: "dryaf12.firebaseapp.com",
+  projectId: "dryaf12",
+  storageBucket: "dryaf12.firebasestorage.app",
+  messagingSenderId: "618882018993",
+  appId: "1:618882018993:web:d9de47754523909243bc90",
+  measurementId: "G-9PGY6MCCW5"
 };
+
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);

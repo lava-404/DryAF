@@ -2,9 +2,11 @@ import { useEffect, useState } from "react"
 import styles from "../css-modules/Questions/HydrationPlan.module.css"
 const HydrationPlan = () => {
   const [plan, setPlan] = useState(null)
-  const token = localStorage.getItem("token")
+  const token = localStorage.getItem("token");
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleClick = async () => {
+    
     
     const response = await fetch("http://localhost:5667/send-reminder", {
       method: "POST",
@@ -16,6 +18,10 @@ const HydrationPlan = () => {
 
     })
 
+
+    if (response.ok) {
+      setShowPopup(true); // show popup after success
+    }
     const data = await response.json();
     console.log(data); 
 
@@ -67,10 +73,23 @@ const HydrationPlan = () => {
                     ))}
                   </div>
                   <p className={styles.tip}><em>{plan.tip}</em></p>
-                  <button onClick = {handleClick}>Send Mail!</button>
+                  <button className={styles.cool} onClick = {handleClick}>Send Mail!</button>
                 </div>
               </div>
         </div>
+
+              {/* Popup */}
+      {showPopup && (
+        <div className={styles.popup}>
+          <div className={styles.popupBox}>
+            <h3>✅ Email Sent!</h3>
+            <p>You will be receiving on-time hydration reminders.</p>
+            <button className={styles.cool} onClick={() => setShowPopup(false)}>
+              Okay
+            </button>
+          </div>
+        </div>
+      )}
     </>
   )
 }

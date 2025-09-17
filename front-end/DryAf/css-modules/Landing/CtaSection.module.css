@@ -46,3 +46,9 @@
   background-color: #cccccc;
 }
 
+@media (max-width: 768px) {
+  .main { height: auto; padding: 4rem 1rem; margin-top: 0; background-position: center; }
+  .heading { font-size: 36px; text-align: center; }
+  .text { font-size: 18px; text-align: center; }
+  .button { font-size: 16px; padding: 0.75rem 1.5rem; border-radius: 30px; }
+}

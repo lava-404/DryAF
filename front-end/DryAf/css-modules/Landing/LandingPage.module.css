@@ -41,3 +41,8 @@
 
 }
 
+@media (max-width: 768px) {
+  .main { height: 60vh; background-position: center; }
+  .main2 { height: auto; min-height: 60vh; background-position: center; }
+  .superMain { background-attachment: scroll; min-height: 100vh; padding: 2rem 1rem; }
+}

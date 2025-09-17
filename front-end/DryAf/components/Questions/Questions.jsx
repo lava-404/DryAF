@@ -14,7 +14,7 @@ const Questions = () => {
   const [sleep, setSleep] = useState('')
   const [water, setWater] = useState('')
   const [life, setLife] = useState('')
-
+  const [loading, setLoading] = useState(false);
   const [plan, setPlan] = useState(null);
 
   
@@ -61,6 +61,7 @@ const Questions = () => {
     }
 
    try{
+    setLoading(true);
 
     const token = localStorage.getItem("token");
 
@@ -84,10 +85,11 @@ const Questions = () => {
 
     }
    }
-   catch(err){
-    console.log(err)
-   }
-
+   catch (err) {
+    console.log(err);
+  } finally {
+    setLoading(false);  // hide spinner
+  }
   }
   return(
     <>
@@ -128,8 +130,19 @@ const Questions = () => {
           <option value="3">Gym Rat</option>
          </select>
          <div className={styles.buttonFlex}>
-          <button type="button" onClick={handleClick} className={styles.button}>Submit</button>
-         </div>
+              <button 
+                type="button" 
+                onClick={handleClick} 
+                className={styles.button}
+                disabled={loading}  // disable while loading
+              >
+                {loading ? "Generating..." : "Submit"}
+              </button>
+            </div>
+              {/* Show spinner if loading */}
+              {loading && (
+              <div className={styles.spinner}></div>
+            )}
        </div>
      </div>
     </div>

@@ -95,3 +95,11 @@
   opacity: 0;
 }
 
+@media (max-width: 768px) {
+  .brandingMain { width: 100%; }
+  .mainflex { gap: 3rem; }
+  .brand { font-size: 36px; margin-top: 20vh; width: 90vw; }
+  .tagline { font-size: 20px; margin: 0.5rem 1rem 0; }
+  .info { font-size: 16px; margin: 1rem; }
+  .drop { display: none; }
+}

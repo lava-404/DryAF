@@ -18,7 +18,6 @@ const generateToken = (user) => {
 
 const authorize = async (req, res) => {
   const { email, name } = req.body;
-
   try {
     let user = await Users.findOne({ email });
 
