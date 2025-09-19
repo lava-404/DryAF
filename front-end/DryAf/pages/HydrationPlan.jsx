@@ -8,7 +8,7 @@ const HydrationPlan = () => {
   const handleClick = async () => {
     
     
-    const response = await fetch("http://localhost:5667/send-reminder", {
+    const response = await fetch("https://dryaf-backend.onrender.com/send-reminder", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -30,7 +30,7 @@ const HydrationPlan = () => {
   useEffect(()=>{
    const fetchData = async () => {
     try{
-      const response = await fetch('http://localhost:5667/plan',{
+      const response = await fetch('https://dryaf-backend.onrender.com/plan',{
         method: "GET",
         headers: {
           "Content-Type": "application/json",

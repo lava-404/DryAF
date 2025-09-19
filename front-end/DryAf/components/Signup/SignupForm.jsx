@@ -19,7 +19,7 @@ const SignupForm = () => {
         name: user.displayName
       }
 
-      const response = await fetch("http://localhost:5667/auth",{
+      const response = await fetch("https://dryaf-backend.onrender.com/auth",{
         method: "POSt",
         headers: {
           "Content-Type": "application/json"

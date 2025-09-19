@@ -65,7 +65,7 @@ const Questions = () => {
 
     const token = localStorage.getItem("token");
 
-    const response = await fetch('http://localhost:5667/generate-plan', {
+    const response = await fetch('https://dryaf-backend.onrender.com/generate-plan', {
       method: "POST",
       headers: {
         
