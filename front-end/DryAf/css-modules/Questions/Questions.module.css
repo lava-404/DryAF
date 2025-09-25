@@ -1,17 +1,202 @@
-.main{
-  background-image: url('/assets/dryback5.png');
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: cover; /* Make sure it fills */
-  background-position: center center; /* Looks good on all devices */
-  width: 100vw;
-  min-height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Karla:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+:root {
+  --primary-900: #00334d; /* deep blue */
+  --primary-700: #004d73;
+  --primary-600: #005580;
+  --primary-500: #0a75ad;
+  --primary-100: #e6f3fb;
+  --neutral-0: #ffffff;
+  --neutral-100: #f7f9fb;
+  --neutral-300: #dbe4ea;
+  --shadow: 0 10px 30px rgba(0, 64, 128, 0.15);
+}
+
+/* Outer container (acts like the white card in the reference image) */
+.signup {
+  background-color: var(--neutral-0);
+  color: var(--primary-900);
+  width: min(1100px, 92vw);
+  margin: 8vh auto 6vh auto;
+  padding: 32px 28px;
+  border-radius: 24px;
+  border: 1px solid var(--neutral-300);
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+  box-shadow: var(--shadow);
+}
+
+/* Image / illustration */
+:global(.image-wrapper) {
+  width: 36%;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--neutral-300);
+  background-color: var(--neutral-0);
+}
+
+/* Right side form */
+.form {
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+}
+
+.heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.35;
+  text-align: left;
+  margin: 6px 0 20px 0;
+}
+
+.story {
+  color: var(--primary-500);
+  font-style: italic;
+}
+
+.subForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+}
+
+/* Full width rows in the grid */
+.subForm select,
+.subForm input[type="number"],
+.subForm .buttonFlex,
+.subForm .time,
+.subForm .spinner {
+  grid-column: 1 / -1;
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeLabel {
+  color: var(--primary-700);
+  font-family: 'Karla', sans-serif;
+  font-size: 13px;
+}
+
+.dateInput,
+.timeInput,
+.mail,
+.subForm select {
+  font-family: 'Karla', sans-serif;
+  font-size: 15px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--neutral-300);
+  background-color: var(--neutral-100);
+  color: var(--primary-900);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.dateInput:focus,
+.timeInput:focus,
+.mail:focus,
+.subForm select:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(10, 117, 173, 0.15);
+  background-color: var(--neutral-0);
+}
+
+.buttonFlex {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.button {
+  border: none;
+  background: linear-gradient(180deg, var(--primary-500), var(--primary-600));
+  color: #ffffff;
+  font-family: 'Karla', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 85, 128, 0.25);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 85, 128, 0.28);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.spinner {
+  border: 5px solid #e9eef3;
+  border-top: 5px solid var(--primary-500);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  animation: spin 1s linear infinite;
+  margin: 10px auto 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .signup {
+    width: min(920px, 94vw);
+    padding: 26px 22px;
+    gap: 22px;
+  }
+
+  :global(.image-wrapper) {
+    width: 40%;
+  }
 }
 
 @media (max-width: 768px) {
-  .main { padding: 2rem 1rem; }
+  .signup {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px;
+    margin: 5vh auto 4vh;
+  }
+
+  :global(.image-wrapper) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .subForm {
+    grid-template-columns: 1fr;
+  }
+
+  .buttonFlex {
+    justify-content: center;
+  }
 }
+

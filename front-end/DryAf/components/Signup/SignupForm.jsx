@@ -44,16 +44,16 @@ const SignupForm = () => {
 
   return (
     <form onSubmit={handleClick} className={styles.signup}>
-      <div className="image-wrapper">
+      
         <img className={styles.img} src="/assets/signup2.png" alt="hydration-flex" />
-      </div>
+      
 
       <div className={styles.form}>
         <div className={styles.heading}>
           Let’s trade inbox love for hydration goals.
         </div>
         <div className={styles.subForm}>
-          <input type="emaZil" placeholder="Please enter your mail" className={styles.mail} />
+          <input type="email" placeholder="Please enter your mail" className={styles.mail} />
           <input type="password" placeholder="Please enter your password" className={styles.mail} />
           <button className={styles.button}>Signup</button>
           <button type="submit" className={styles.button}>

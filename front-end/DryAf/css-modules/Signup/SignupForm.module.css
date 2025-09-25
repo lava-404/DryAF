@@ -4,16 +4,17 @@
 
 .signup{
   background-color: #D9D9D9;
-  padding: 5vw 4vw 5vw 4vw;
+  padding: 3vw 4vw 3vw 4vw;
   border: 1px solid #005580;
   display: flex;
-  flex-direction: column;
-  gap: 5vw;
+  gap: 3vw;
   border-radius: 30px;
   justify-content: center;
   align-items: center;
   color: #005580;
-  margin: 15vh 20vw 0 20vw;
+  width: 55vw;
+  margin: auto;
+  margin-top: 20vh;
 
 }
 .form{
@@ -23,8 +24,7 @@
   gap: 2rem;
   justify-content: center;
   align-items: top;
-  padding: 1rem 1rem 1rem 0;
-  
+ 
 
 }
 
@@ -73,6 +73,8 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  justify-content: center;
+  align-items: center;
   
 
 }
@@ -95,7 +97,7 @@
   background-color: white;
   text-align: center;
   color: #005580;
-  padding-right: 40px;
+  width: 20vw;
 }
 
 .dateInput {
